@@ -1,20 +1,28 @@
 <a class="skip" href="#main">Skip to content</a>
+@if (appearance.trailEnabled()) { <app-pointer-trail /> }
 <div id="top"></div><app-site-header />
 <main id="main" tabindex="-1">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div><p class="eyebrow"><i></i>{{ profile.role }}</p>
-      <h1 id="hero-title">Parvathaneni<br><em>Tagur.</em></h1>
+      <h1 id="hero-title"><span class="name-line"><span>Parvathaneni</span></span><span class="name-line"><em>Tagur.</em></span></h1>
       <p class="intro">{{ profile.intro }}</p>
       <div class="actions"><a class="button primary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
         <a class="button" [href]="profile.resume" download>Download résumé <span aria-hidden="true">↓</span></a></div>
-    </div>
-    <div class="diagram" aria-label="Technology stack: Angular for interfaces, ASP.NET Core for services, SQL Server for data.">
-      <div class="plate-label">Application stack</div>
-      <div class="layers" aria-hidden="true"><div class="layer data"></div><div class="layer api"></div><div class="layer ui"></div></div>
-      <div class="legend" aria-hidden="true"><span>Angular</span><span>ASP.NET Core</span><span>SQL Server</span></div>
+      <div class="theme-picker" role="group" aria-label="Appearance">
+        @for (theme of themes; track theme) {
+          <button type="button" [attr.data-swatch]="theme" [attr.aria-pressed]="appearance.theme() === theme" (click)="appearance.choose(theme)"><i aria-hidden="true"></i>{{ theme }}</button>
+        }
+        <button class="trail-toggle" type="button" aria-label="Cursor trail" [attr.aria-pressed]="appearance.trailEnabled()" (click)="appearance.toggleTrail()">Cursor trail · {{ appearance.trailEnabled() ? 'On' : 'Off' }}</button>
+      </div>
     </div>
   </section>
-  <section id="about" class="section wrap split"><h2>About</h2><div><p class="lead">{{ profile.about }}</p><small>{{ profile.location }}</small></div></section>
+  <section id="about" class="section wrap split" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div>
+      <p class="lead">{{ profile.about }}</p>
+      <small>{{ profile.location }}</small>
+    </div>
+  </section>
   <section id="projects" class="section wrap"><h2>Selected projects</h2><div class="cards">@for (project of projects; track project.name) { <app-project-card [project]="project" /> }</div></section>
   <section id="experience" class="section wrap split"><h2>Experience</h2><div>@for (job of roles; track job.company) {
     <article class="entry"><small>{{ job.dates }}</small><h3>{{ job.role }}</h3><p class="company">{{ job.company }} · {{ job.place }}</p>
@@ -22,9 +30,36 @@
   }</div></section>
   <section id="skills" class="section wrap"><h2>Technical skills</h2><div class="skill-grid">@for (group of skills; track group.name) { <div><h3>{{ group.name }}</h3><div class="tags">@for (item of group.items; track item) { <span>{{ item }}</span> }</div></div> }</div></section>
   <section id="education" class="section wrap split"><h2>Education &amp; recognition</h2><div><small>{{ education.dates }}</small><h3>{{ education.school }}</h3><p>{{ education.degree }}</p><h3 class="recognition">Achievements &amp; certifications</h3><ul>@for (item of achievements; track item) { <li>{{ item }}</li> }</ul></div></section>
-  <section id="contact" class="contact"><div class="wrap split"><div><h2>Get in touch.</h2><p>{{ profile.location }}</p></div><address>
-    <a class="email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-    <a [href]="'tel:' + profile.telephone">{{ profile.phone }}</a>
-    <div class="social"><a [href]="profile.linkedin">LinkedIn ↗</a><a [href]="profile.github">GitHub ↗</a></div>
-  </address></div></section>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-layout">
+      <div class="contact-intro">
+        <p>{{ profile.location }}</p>
+        <h2 id="contact-title">Get in <em>touch.</em></h2>
+      </div>
+      <address class="contact-details">
+        <div class="email-row">
+          <a class="contact-row" [href]="'mailto:' + profile.email">
+            <span>Email</span><strong #emailText>{{ profile.email }}</strong>
+          </a>
+          <button type="button" class="copy-email" aria-label="Copy email address" (click)="copyEmail(emailText)">
+            @if (copyStatus() === 'Copied') {
+              <svg class="copy-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path d="M2 8l4 4 8-9" pathLength="1" />
+              </svg>
+              Copied
+            } @else { Copy }
+          </button>
+        </div>
+        <span class="copy-status" [class.visually-hidden]="copyStatus() === 'Copied'" role="status">{{ copyStatus() }}</span>
+        <a class="contact-row" [href]="'tel:' + profile.telephone">
+          <span>Phone</span><strong>{{ profile.phone }}</strong><i aria-hidden="true">↗</i>
+        </a>
+        <div class="contact-social">
+          <a [href]="profile.linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a [href]="profile.github">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </address>
+      <img class="contact-portrait" src="tagur-monochrome.jpg" alt="Portrait of Parvathaneni Tagur" width="720" height="900" loading="lazy" decoding="async">
+    </div>
+  </section>
 </main><footer class="wrap"><span>{{ profile.name }}</span><a href="#top">Back to top ↑</a></footer>

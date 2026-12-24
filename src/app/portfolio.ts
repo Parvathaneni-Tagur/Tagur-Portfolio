@@ -7,14 +7,14 @@ export const profile = {
   about: 'My work spans employee share plans, project management and internal audits. I connect interfaces to ASP.NET Core APIs and SQL Server, test Angular workflows, and develop AI agents for pull request reviews and GitHub Copilot.',
 };
 export const projects = [
-  { name: 'EQ Share Plans', category: 'Mobile development', company: 'Endava', mark: 'EQ', summary: 'Employee share-plan journeys for iOS and Android.', features: [
-    'Built vesting workflows across 10 configurable stages for options, shares and cash awards.',
-    'Contributed to SIP enrolment, contributions, share sales and real-time dealing.',
-    'Integrated API endpoints and instrumented journey starts, award selections and submission outcomes.'
+  { name: 'EQ Share Plans', category: 'Mobile development', company: 'Endava', mark: 'EQ', summary: 'An iOS and Android app where employees manage investments and make decisions about vested awards.', walkthrough: [
+    { title: 'Choosing what to do with an award', text: 'I built vesting workflows across 10 configurable stages for options, shares and cash awards. Employees could make full or partial elections, choose to hold or sell shares, and provide payment details.' },
+    { title: 'Managing contributions and sales', text: 'I contributed to SIP enrolment, contribution changes, lump-sum investments and share sales, including real-time dealing.' },
+    { title: 'Connecting the mobile app', text: 'I integrated ASP.NET Core Web API endpoints with the .NET MAUI app and recorded events for journey starts, award selections and submission outcomes. The team distributed builds through Azure Pipelines to BrowserStack for device testing.' }
   ], stack: ['C#', '.NET MAUI', 'XAML', 'MVVM', 'ASP.NET Core Web API', 'Azure DevOps'] },
-  { name: 'Gx Compliance', category: 'Enterprise web development', company: 'Endava', mark: 'Gx', summary: 'An internal workspace for process, release and quarterly audits.', features: [
-    'Developed checklist and assessment screens for audit management workflows.',
-    'Connected Angular interfaces to ASP.NET Core REST APIs and SQL Server to record responses and manage assessment data.'
+  { name: 'Gx Compliance', category: 'Enterprise web development', company: 'Endava', mark: 'Gx', summary: 'An internal workspace for process, release and quarterly audits.', walkthrough: [
+    { title: 'Working through an audit', text: 'I built Angular checklist and assessment screens where audit teams could enter responses for process, release and quarterly audits.' },
+    { title: 'Saving checklist responses', text: 'I connected those screens to ASP.NET Core REST APIs backed by SQL Server, so the application could capture checklist responses and manage the associated assessment data.' }
   ], stack: ['Angular', 'ASP.NET Core', 'SQL Server'] },
 ];
 export const roles = [
