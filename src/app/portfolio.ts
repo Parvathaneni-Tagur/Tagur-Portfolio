@@ -3,7 +3,7 @@ export const profile = {
   email: 'parvathaneni.tagur@gmail.com', phone: '+91 9666167247', telephone: '+919666167247',
   linkedin: 'https://www.linkedin.com/in/tagur-parvathaneni/', github: 'https://github.com/Parvathaneni-Tagur',
   resume: 'Parvathaneni_Tagur_Resume.pdf',
-  intro: 'I build enterprise web and mobile applications with C#, Angular and .NET MAUI.',
+  intro: 'I build web and mobile apps that make complex work feel simple.',
   about: 'My work spans employee share plans, project management and internal audits. I connect interfaces to ASP.NET Core APIs and SQL Server, test Angular workflows, and develop AI agents for pull request reviews and GitHub Copilot.',
 };
 export const projects = [
