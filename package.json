@@ -1,0 +1,30 @@
+{
+  "name": "tagur-portfolio",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "build:pages": "ng build --base-href /Tagur-Portfolio/"
+  },
+  "private": true,
+  "packageManager": "npm@11.2.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.2"
+  },
+  "engines": {
+    "node": "24.x >=24.15.0"
+  }
+}

@@ -1,0 +1,27 @@
+.section { padding-block:clamp(3rem,6vw,5rem); border-top:1px solid var(--line) }
+.split { display:grid; grid-template-columns:.8fr 1.45fr; align-items:start; gap:8% }
+.lead { max-width:56ch; margin-bottom:1rem }
+.cards,.skill-grid { display:grid; gap:1.4rem; margin-top:2rem }
+.cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.project { height:100%; border:1px solid var(--line); border-radius:.65rem; overflow:hidden; background:#fff }
+.project-band { display:flex; align-items:center; gap:1rem; background:#e4eddf; padding:1rem 1.5rem; color:#254b3b }
+app-project-card:nth-child(2) .project-band { color:#574a36; background:#eee8dc }
+.project-mark { font:italic 2.3rem Georgia,serif; letter-spacing:-.09em }
+.project-body { padding:1.5rem }
+.project h3 { font:2.1rem Georgia,serif; letter-spacing:-.04em }
+.tags { flex-wrap:wrap; gap:.4rem }
+.tags span { background:#edf1e9; color:#344a3b; border:1px solid #d8e0d3; padding:.23rem .58rem; border-radius:4px; font-size:.83rem }
+.entry + .entry { margin-top:2rem; padding-top:2rem; border-top:1px solid var(--line) }
+.company { font-weight:550 }
+.skill-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem }
+.skill-grid h3 { font-size:1.1rem; margin-bottom:.75rem }
+.recognition { margin-top:2rem }
+.contact { padding-block:4.5rem; background:#193c30; color:#f3f5eb }
+.contact h2 { color:#d7e9c4 }
+.contact p { margin-top:.8rem }
+address { font-style:normal; display:grid; justify-items:start; gap:.85rem; overflow-wrap:anywhere }
+.email { font-size:clamp(1.1rem,2.7vw,2rem); letter-spacing:-.045em }
+.social { gap:1.4rem }
+footer { padding-block:1.6rem; justify-content:space-between; font-size:.85rem }
+@media(max-width:800px) { .split { grid-template-columns:1fr; gap:1.4rem } .skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:620px) { .cards,.skill-grid { grid-template-columns:1fr } }
